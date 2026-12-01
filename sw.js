@@ -5,7 +5,7 @@ const PRECACHE = [];
 
 const CORE = `c51-core-${VERSION}`;
 const RUNTIME = `c51-runtime-${VERSION}`;
-const SHELL = new URL('app/index.html', self.location).href;
+const SHELL = new URL('index.html', self.location).href;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (event) => {
         return res;
       } catch {
         return (await caches.match(req, { ignoreSearch: true }))
-          || (url.pathname.includes('/app/') ? caches.match(SHELL) : undefined)
+          || (url.pathname.includes('/legal/') ? undefined : caches.match(SHELL))
           || Response.error();
       }
     })());

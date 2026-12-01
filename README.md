@@ -7,7 +7,7 @@ Six half marathons, one passport: Nicosia, Paphos, Limassol, Larnaka, Ayia Napa 
 
 ## How it is built
 
-- Static site on **GitHub Pages**, no build step: plain HTML, CSS and JavaScript modules.
+- Static site on **GitHub Pages**, no build step: plain HTML, CSS and JavaScript modules. The app is `index.html` at the root; `app/` only forwards old links (before 1 Dec 2026 the app lived there).
 - **Supabase** (EU, Frankfurt) for accounts, results and private photo storage. Schema: `supabase/schema.sql`.
 - Fonts are self-hosted in `assets/fonts` (no Google Fonts).
 

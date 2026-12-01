@@ -8,7 +8,7 @@ import { achievement } from './views/achievement.js';
 import { admin } from './views/admin.js';
 import { race } from './views/race.js';
 import './install.js';
-import { esc, icon } from './ui.js';
+import { esc, icon, banner } from './ui.js';
 import { appShell } from './layout.js';
 import { state, loadProfile } from './state.js';
 

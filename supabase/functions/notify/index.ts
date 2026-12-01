@@ -10,7 +10,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import nodemailer from 'npm:nodemailer@6.9.16';
 
 const SITE = Deno.env.get('SITE_URL') ?? 'https://sdhnik.github.io/cyprus51/';
-const APP = Deno.env.get('APP_URL') ?? `${SITE}app/`;
+const APP = Deno.env.get('APP_URL') ?? SITE;   // the app lives at the site root since 1 Dec 2026
 const GMAIL = Deno.env.get('GMAIL_USER') ?? '';
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 const SMTP_PORT = Number(Deno.env.get('SMTP_PORT') ?? 465);   // SMTP_HOST/PORT only for local tests

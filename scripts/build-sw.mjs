@@ -11,7 +11,7 @@ const walk = (dir) => readdirSync(join(root, dir)).flatMap((f) => {
 });
 
 const files = [
-  'app/index.html', 'manifest.webmanifest',
+  'index.html', 'manifest.webmanifest',
   ...walk('css'),
   ...walk('js').filter((f) => !f.includes('vendor/maplibre') && f.endsWith('.js')),   // the map library loads on demand
   ...walk('data'),
