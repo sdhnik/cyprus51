@@ -1,10 +1,11 @@
 // Public home (Main / HomeMobile designs) with the Rules dialog (RulesDesktop / RulesMobile).
 import { esc, icon, stravaMark } from '../ui.js';
-import { asset } from '../data.js';
+import { asset, loadRaces, raceDate, formatRaceDate, stampImg } from '../data.js';
 import { openRules } from '../rules.js';
 import { STRAVA_CLUB_URL } from '../../config.js';
 
-const TICKER = ['Cyprus 5+1', 'Six finish lines', 'One passport', 'Mediterranean coastal run'];
+const STAMPS = ['nicosia', 'paphos', 'limassol', 'larnaka', 'ayia-napa', 'international'];
+let TICKER = ['Six races', 'One passport', 'Every pace welcome'];   // replaced by race names and dates once races.json loads
 
 export function home(root, { args } = {}) {
   root.innerHTML = `<div class="home">
@@ -19,25 +20,44 @@ export function home(root, { args } = {}) {
       <div class="home__photo">
         <img src="${asset('assets/img/runner-old-town.webp')}" alt="A runner in an orange shirt on a stone street in an old Cypriot town">
         <div class="home__fade" aria-hidden="true"></div>
-        <p class="home__tag">THE FINISHER’S ATLAS · SEASON 2027</p>
+        <p class="home__tag">FREE RUNNING PASSPORT · SEASON 2027</p>
       </div>
       <div class="home__copy">
-        <p class="home__eyebrow">THE FINISHER’S ATLAS · SEASON 2027</p>
+        <p class="home__eyebrow">FREE RUNNING PASSPORT · SEASON 2027</p>
         <div>
-          <h1 class="home__title">Run<br class="home__br"> beyond.</h1>
-          <p class="home__badge">5+1 CHALLENGE</p>
+          <h1 class="home__title"><span>Six races.</span> <span>One passport.</span></h1>
         </div>
-        <p class="home__lead">Five half marathons across Cyprus. One international adventure. Six finish lines to collect in your running passport.</p>
-        <div class="home__actions"><a class="c51-btn c51-btn--primary home__cta" href="#/join"><span>Join the challenge</span>${icon('arrow')}</a><a class="c51-btn c51-btn--secondary home__strava" href="${STRAVA_CLUB_URL}" target="_blank" rel="noopener">${stravaMark()}<span>club</span>${icon('ext', 16)}</a></div>
-        <p class="home__note"><span aria-hidden="true">✳</span>5 CYPRUS RACES · 1 INTERNATIONAL</p>
+        <p class="home__lead">Run the five Cyprus half marathons and one abroad. After each race, add your official result. Once it’s verified, the stamp is yours. Free, for every pace.</p>
+        <div class="home__stamps" role="img" aria-label="The six stamps: Nicosia, Paphos, Limassol, Larnaka, Ayia Napa and one abroad">${STAMPS.map((c) => `<img src="${stampImg(c, true)}" alt="" width="68" height="68">`).join('')}</div>
+        <div class="home__actions"><a class="c51-btn c51-btn--primary home__cta" href="#/join"><span>Start my passport</span>${icon('arrow')}</a><a class="c51-btn c51-btn--secondary home__strava" href="${STRAVA_CLUB_URL}" target="_blank" rel="noopener">${stravaMark()}<span>club</span>${icon('ext', 16)}</a></div>
+        <p class="home__next" hidden></p>
       </div>
     </main>
     <div class="c51-ticker home__ticker" role="img" aria-label="${esc(TICKER.join(', '))}"><div class="c51-ticker__track" aria-hidden="true"></div></div>
   </div>`;
 
-  fillTicker(root.querySelector('.home__ticker .c51-ticker__track'));
+  const track = root.querySelector('.home__ticker .c51-ticker__track');
+  fillTicker(track);
+  showRaces(root, track);
 
   if (args?.[0] === 'rules') openRules({ joinCta: true });
+}
+
+// Next race line and the ticker come from races.json, so they follow date changes there.
+async function showRaces(root, track) {
+  let data;
+  try { data = await loadRaces(); } catch { return; }
+  if (!track.isConnected) return;
+  const now = new Date();
+  const next = data.races.find((r) => raceDate(r).end >= now);
+  const line = root.querySelector('.home__next');
+  if (next) {
+    line.innerHTML = `Next stamp: <b>${esc(next.city)} Half Marathon</b> · ${esc(formatRaceDate(next))}`;
+    line.hidden = false;
+  }
+  TICKER = [...data.races.map((r) => `${r.city} · ${raceDate(r).tbc ? formatRaceDate(r).replace(', date TBC', '') : formatRaceDate(r).replace(/^\w+ /, '')}`), '+1 half abroad'];
+  track.closest('.home__ticker').setAttribute('aria-label', TICKER.join(', '));
+  fillTicker(track);
 }
 
 // Endless ticker: one group of items is repeated until it is wider than the screen,
