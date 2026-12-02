@@ -267,8 +267,6 @@ h1:focus { outline: none; }
 .home__lead { margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5; color: var(--ink); }
 .home__stamps { display: flex; flex-wrap: wrap; gap: 8px; }
 .home__stamps img { width: clamp(52px, 4.6vw, 68px); height: auto; }
-.home__next { margin: 0; font-size: 15px; line-height: 1.4; color: var(--text-secondary); }
-.home__next b { color: var(--ink); font-weight: 600; }
 .home__note { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--text-secondary); }
 .home__note span { color: var(--orange-500); font-size: 18px; }
 .home__photo { flex: 1 1 auto; min-width: 0; position: relative; }

@@ -30,7 +30,6 @@ export function home(root, { args } = {}) {
         <p class="home__lead">Run the five Cyprus half marathons and one abroad. After each race, add your official result. Once it’s verified, the stamp is yours. Free, for every pace.</p>
         <div class="home__stamps" role="img" aria-label="The six stamps: Nicosia, Paphos, Limassol, Larnaka, Ayia Napa and one abroad">${STAMPS.map((c) => `<img src="${stampImg(c, true)}" alt="" width="68" height="68">`).join('')}</div>
         <div class="home__actions"><a class="c51-btn c51-btn--primary home__cta" href="#/join"><span>Start my passport</span>${icon('arrow')}</a><a class="c51-btn c51-btn--secondary home__strava" href="${STRAVA_CLUB_URL}" target="_blank" rel="noopener">${stravaMark()}<span>club</span>${icon('ext', 16)}</a></div>
-        <p class="home__next" hidden></p>
       </div>
     </main>
     <div class="c51-ticker home__ticker" role="img" aria-label="${esc(TICKER.join(', '))}"><div class="c51-ticker__track" aria-hidden="true"></div></div>
@@ -38,23 +37,16 @@ export function home(root, { args } = {}) {
 
   const track = root.querySelector('.home__ticker .c51-ticker__track');
   fillTicker(track);
-  showRaces(root, track);
+  showRaces(track);
 
   if (args?.[0] === 'rules') openRules({ joinCta: true });
 }
 
-// Next race line and the ticker come from races.json, so they follow date changes there.
-async function showRaces(root, track) {
+// The ticker shows race names and dates from races.json, so it follows date changes there.
+async function showRaces(track) {
   let data;
   try { data = await loadRaces(); } catch { return; }
   if (!track.isConnected) return;
-  const now = new Date();
-  const next = data.races.find((r) => raceDate(r).end >= now);
-  const line = root.querySelector('.home__next');
-  if (next) {
-    line.innerHTML = `Next stamp: <b>${esc(next.city)} Half Marathon</b> · ${esc(formatRaceDate(next))}`;
-    line.hidden = false;
-  }
   TICKER = [...data.races.map((r) => `${r.city} · ${raceDate(r).tbc ? formatRaceDate(r).replace(', date TBC', '') : formatRaceDate(r).replace(/^\w+ /, '')}`), '+1 half abroad'];
   track.closest('.home__ticker').setAttribute('aria-label', TICKER.join(', '));
   fillTicker(track);
