@@ -139,9 +139,16 @@ export async function passport(root, { state, flash }) {
       </div>
     </section>`;
   } else {
+    // Only invite a race abroad while it is still missing from the passport.
+    const abroadSub = subs.get(abroadRace.id);
+    const [title, text] = nV === 6
+      ? ['All six stamps collected', `Five Cyprus cities and one race abroad: your ${data.season} season is complete.`]
+      : abroadDone ? ['All Cyprus races are behind you', 'Your race abroad is verified too.']
+      : abroadSub && abroadSub.status !== 'rejected' ? ['All Cyprus races are behind you', 'Your race abroad is in your passport. Its stamp appears once the result is checked.']
+      : ['All Cyprus races are behind you', 'One half marathon abroad still counts until the end of the season.'];
     nextCard = `<section class="ps-next" aria-labelledby="next-title"><img class="ps-next__bg" src="${asset('assets/patterns/route-lines.webp')}" alt="">
-      <p class="ps-next__eyebrow">SEASON ${data.season}</p><h2 id="next-title" class="ps-next__title">All Cyprus races are behind you</h2>
-      <p style="position:relative;margin:0">One half marathon abroad still counts until the end of the season.</p></section>`;
+      <p class="ps-next__eyebrow">SEASON ${data.season}</p><h2 id="next-title" class="ps-next__title">${title}</h2>
+      <p style="position:relative;margin:0">${text}</p></section>`;
   }
 
   // ── Challenges ─────────────────────────────────────
