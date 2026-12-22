@@ -83,11 +83,11 @@ create trigger abroad_plans_date
   before insert or update on public.abroad_plans
   for each row execute function public.check_plan_date();
 
--- Season 2027 calendar (same as data/races.json). Larnaka and Ayia Napa: date TBC.
+-- Season 2027 calendar (same as data/races.json). Ayia Napa: date TBC.
 insert into public.race_calendar (race_id, race_date) values
   ('nicosia-2027',   '2027-01-24'),
   ('paphos-2027',    '2027-02-28'),
   ('limassol-2027',  '2027-04-04'),
-  ('larnaka-2027',   null),
+  ('larnaka-2027',   '2027-11-21'),
   ('ayia-napa-2027', null)
 on conflict (race_id) do update set race_date = excluded.race_date;
